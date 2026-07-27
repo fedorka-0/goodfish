@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+    <title>{% block title %}Good Fish{% endblock title %}</title>
+</head>
+<body>
+    <header class="site_header">
+        <div class="header_top">
+            <a href="{% url 'home' %}" class="logo">Good Fish</a>
+            <p class="tagline">Рыбная база на природе</p>
+        </div>
+        <nav class="main_nav">
+            <a href="{% url 'home' %}" class="nav_link">Главная</a>
+            <a href="{% url 'services' %}" class="nav_link">Услуги</a>
+            <a href="{% url 'review_list' %}" class="nav_link">Отзывы</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'profile' %}" class="nav_link">Профиль</a>
+                <form action="{% url 'logout' %}" method="post" class="nav_form">
+                    {% csrf_token %}
+                    <button type="submit" class="nav_link nav_button">Выйти</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="nav_link">Войти</a>
+                <a href="{% url 'registration' %}" class="nav_link nav_link_accent">Регистрация</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    {% if messages %}
+        <div class="messages_wrap">
+            {% for message in messages %}
+                <p class="message {% if message.tags %}message_{{ message.tags }}{% endif %}">{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main class="page_content">
+        {% block content %}
+        {% endblock content %}
+    </main>
+
+    <footer class="site_footer">
+        <p>Good Fish{% if site_settings and site_settings.address %}, {{ site_settings.address }}{% endif %}</p>
+        {% if site_settings and site_settings.phone %}
+            <p>Телефон для связи: {{ site_settings.phone }}</p>
+        {% endif %}
+    </footer>
+</body>
+</html>

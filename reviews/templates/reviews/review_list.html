@@ -1,0 +1,24 @@
+{% extends 'main/base.html' %}
+{% block title %}Good Fish, отзывы{% endblock title %}
+{% block content %}
+    <section class="detail_section">
+        <h1 class="section_title">Отзывы гостей</h1>
+
+        <div class="rating_summary">
+            {% if average_rating %}
+                <p class="average_rating_number">{{ average_rating|floatformat:1 }} из 5</p>
+                <p class="average_rating_stars">
+                    {% for i in "12345" %}
+                        {% if forloop.counter <= average_rating|floatformat:0|add:0 %}★{% else %}☆{% endif %}
+                    {% endfor %}
+                </p>
+                <p class="rating_count">Всего отзывов: {{ reviews.count }}</p>
+            {% else %}
+                <p class="placeholder_text">(здесь появится средняя оценка, когда наберется хотя бы один отзыв со звездами)</p>
+            {% endif %}
+        </div>
+
+        {% include 'reviews/_review_list_block.html' %}
+        {% include 'reviews/_review_form_block.html' %}
+    </section>
+{% endblock content %}

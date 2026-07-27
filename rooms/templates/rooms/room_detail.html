@@ -1,0 +1,60 @@
+{% extends 'main/base.html' %}
+{% block title %}{{ room.name }}{% endblock title %}
+{% block content %}
+    <section class="detail_section">
+        <a href="{% url 'services' %}" class="back_link">Назад к услугам</a>
+        <h1 class="section_title">{{ room.name }}</h1>
+
+        {% if room.images.all %}
+            <div class="gallery_grid">
+                {% for photo in room.images.all %}
+                    <div class="photo_frame">
+                        <img src="{{ photo.image.url }}" alt="{{ room.name }}">
+                    </div>
+                {% endfor %}
+            </div>
+        {% elif room.main_image %}
+            <div class="gallery_grid">
+                <div class="photo_frame">
+                    <img src="{{ room.main_image.url }}" alt="{{ room.name }}">
+                </div>
+            </div>
+        {% else %}
+            <div class="gallery_grid">
+                <div class="photo_frame">
+                    <div class="placeholder_box">(здесь будут фото комнат этого номера)</div>
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="about_text">
+            {% if room.description %}
+                <p>{{ room.description|linebreaks }}</p>
+            {% else %}
+                <p class="placeholder_text">(здесь будет подробное описание номера)</p>
+            {% endif %}
+        </div>
+
+        <div class="price_box">
+            <p>Количество комнат: {{ room.room_count }}</p>
+            <p>Стоимость на взрослого: {{ room.price_adult }} руб. в сутки</p>
+            <p>Стоимость на ребенка: {{ room.price_child }} руб. в сутки</p>
+        </div>
+
+        <h2 class="subsection_title">Календарь бронирования</h2>
+        {% include 'main/_calendar.html' %}
+
+        <div class="booking_phone_box">
+            <p>Для бронирования звоните по телефону</p>
+            {% if site_settings and site_settings.phone %}
+                <p class="phone_number">{{ site_settings.phone }}</p>
+            {% else %}
+                <p class="placeholder_text">(здесь будет номер телефона для бронирования)</p>
+            {% endif %}
+        </div>
+
+        <h2 class="subsection_title">Отзывы</h2>
+        {% include 'reviews/_review_list_block.html' %}
+        {% include 'reviews/_review_form_block.html' %}
+    </section>
+{% endblock content %}

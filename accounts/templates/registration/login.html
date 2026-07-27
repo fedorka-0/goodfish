@@ -1,0 +1,16 @@
+{% extends 'main/base.html' %}
+{% block title %}Вход{% endblock title %}
+{% block content %}
+    <section class="form_section">
+        <h1 class="section_title">Вход</h1>
+        {% if form.errors %}
+            <p class="error_text">Неверное имя пользователя или пароль</p>
+        {% endif %}
+        <form action="" method="post" class="site_form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="button">Войти</button>
+        </form>
+        <p class="form_hint">Еще нет аккаунта? <a href="{% url 'registration' %}">Зарегистрируйтесь</a></p>
+    </section>
+{% endblock content %}

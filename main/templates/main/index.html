@@ -1,0 +1,48 @@
+{% extends 'main/base.html' %}
+{% block title %}Good Fish, главная{% endblock title %}
+{% block content %}
+    <section class="gallery_section">
+        <h1 class="section_title">Рыбная база Good Fish</h1>
+        {% if photos %}
+            <div class="gallery_grid">
+                {% for photo in photos %}
+                    <div class="photo_frame">
+                        {% if photo.image %}
+                            <img src="{{ photo.image.url }}" alt="Фото базы">
+                        {% else %}
+                            <div class="placeholder_box">(здесь будет фото базы)</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="gallery_grid">
+                <div class="photo_frame">
+                    <div class="placeholder_box">(здесь будет фото базы)</div>
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="about_text">
+            {% if about and about.title %}
+                <h2>{{ about.title }}</h2>
+            {% endif %}
+            {% if about and about.text %}
+                <p>{{ about.text|linebreaks }}</p>
+            {% else %}
+                <p class="placeholder_text">(здесь будет краткое описание ландшафта базы)</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="home_links">
+        <a href="{% url 'services' %}" class="card_link">
+            <h3>Номера и лодки</h3>
+            <p>Посмотреть варианты аренды номеров и лодок</p>
+        </a>
+        <a href="{% url 'review_list' %}" class="card_link">
+            <h3>Отзывы гостей</h3>
+            <p>Почитать отзывы и узнать среднюю оценку базы</p>
+        </a>
+    </section>
+{% endblock content %}

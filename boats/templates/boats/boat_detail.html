@@ -1,0 +1,59 @@
+{% extends 'main/base.html' %}
+{% block title %}{{ boat.name }}{% endblock title %}
+{% block content %}
+    <section class="detail_section">
+        <a href="{% url 'services' %}" class="back_link">Назад к услугам</a>
+        <h1 class="section_title">{{ boat.name }}</h1>
+
+        {% if boat.images.all %}
+            <div class="gallery_grid">
+                {% for photo in boat.images.all %}
+                    <div class="photo_frame">
+                        <img src="{{ photo.image.url }}" alt="{{ boat.name }}">
+                    </div>
+                {% endfor %}
+            </div>
+        {% elif boat.main_image %}
+            <div class="gallery_grid">
+                <div class="photo_frame">
+                    <img src="{{ boat.main_image.url }}" alt="{{ boat.name }}">
+                </div>
+            </div>
+        {% else %}
+            <div class="gallery_grid">
+                <div class="photo_frame">
+                    <div class="placeholder_box">(здесь будут фото этой лодки)</div>
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="about_text">
+            {% if boat.description %}
+                <p>{{ boat.description|linebreaks }}</p>
+            {% else %}
+                <p class="placeholder_text">(здесь будет подробное описание лодки)</p>
+            {% endif %}
+        </div>
+
+        <div class="price_box">
+            <p>Количество мест: {{ boat.seats }}</p>
+            <p>Стоимость аренды: {{ boat.price_hour }} руб. в час</p>
+        </div>
+
+        <h2 class="subsection_title">Календарь бронирования</h2>
+        {% include 'main/_calendar.html' %}
+
+        <div class="booking_phone_box">
+            <p>Для бронирования звоните по телефону</p>
+            {% if site_settings and site_settings.phone %}
+                <p class="phone_number">{{ site_settings.phone }}</p>
+            {% else %}
+                <p class="placeholder_text">(здесь будет номер телефона для бронирования)</p>
+            {% endif %}
+        </div>
+
+        <h2 class="subsection_title">Отзывы</h2>
+        {% include 'reviews/_review_list_block.html' %}
+        {% include 'reviews/_review_form_block.html' %}
+    </section>
+{% endblock content %}

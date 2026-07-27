@@ -1,0 +1,52 @@
+{% extends 'main/base.html' %}
+{% block title %}Good Fish, услуги{% endblock title %}
+{% block content %}
+    <section class="services_section">
+        <h1 class="section_title">Номера</h1>
+        {% if rooms %}
+            <div class="cards_grid">
+                {% for room in rooms %}
+                    <a href="{% url 'room_detail' room.slug %}" class="item_card">
+                        {% if room.main_image %}
+                            <img src="{{ room.main_image.url }}" alt="{{ room.name }}" class="item_card_image">
+                        {% else %}
+                            <div class="placeholder_box item_card_image">(здесь будет фото номера)</div>
+                        {% endif %}
+                        <div class="item_card_body">
+                            <h3>{{ room.name }}</h3>
+                            <p>Количество комнат: {{ room.room_count }}</p>
+                            <p>На взрослого: {{ room.price_adult }} руб. в сутки</p>
+                            <p>На ребенка: {{ room.price_child }} руб. в сутки</p>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="placeholder_text">(здесь будет список номеров, добавьте их через админ панель)</p>
+        {% endif %}
+    </section>
+
+    <section class="services_section">
+        <h1 class="section_title">Лодки</h1>
+        {% if boats %}
+            <div class="cards_grid">
+                {% for boat in boats %}
+                    <a href="{% url 'boat_detail' boat.slug %}" class="item_card">
+                        {% if boat.main_image %}
+                            <img src="{{ boat.main_image.url }}" alt="{{ boat.name }}" class="item_card_image">
+                        {% else %}
+                            <div class="placeholder_box item_card_image">(здесь будет фото лодки)</div>
+                        {% endif %}
+                        <div class="item_card_body">
+                            <h3>{{ boat.name }}</h3>
+                            <p>Количество мест: {{ boat.seats }}</p>
+                            <p>Цена аренды: {{ boat.price_hour }} руб. в час</p>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="placeholder_text">(здесь будет список лодок, добавьте их через админ панель)</p>
+        {% endif %}
+    </section>
+{% endblock content %}

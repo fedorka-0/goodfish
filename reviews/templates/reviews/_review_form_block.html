@@ -1,0 +1,14 @@
+<div class="review_form_box">
+    {% if user.is_authenticated %}
+        <h3 class="form_subtitle">Оставить отзыв</h3>
+        <p class="form_hint">Вы вошли как {{ user.username }}, можно поставить оценку в звездах</p>
+    {% else %}
+        <h3 class="form_subtitle">Оставить отзыв</h3>
+        <p class="form_hint">Без регистрации нельзя поставить оценку в звездах. <a href="{% url 'registration' %}">Зарегистрируйтесь</a>, чтобы оценивать базу.</p>
+    {% endif %}
+    <form action="" method="post" class="review_form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="button">Отправить отзыв</button>
+    </form>
+</div>

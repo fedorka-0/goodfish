@@ -1,0 +1,13 @@
+{% extends 'main/base.html' %}
+{% block title %}Профиль{% endblock title %}
+{% block content %}
+    <section class="form_section">
+        <h1 class="section_title">Мой профиль</h1>
+        <p class="form_hint">Имя пользователя: {{ user.username }}</p>
+        <form action="" method="post" class="site_form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="button">Сохранить</button>
+        </form>
+    </section>
+{% endblock content %}

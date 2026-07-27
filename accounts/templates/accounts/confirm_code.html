@@ -1,0 +1,17 @@
+{% extends 'main/base.html' %}
+{% block title %}Подтверждение телефона{% endblock title %}
+{% block content %}
+    <section class="form_section">
+        <h1 class="section_title">Подтверждение телефона</h1>
+        <p class="form_hint">Мы отправили код подтверждения на ваш телефон. В этом учебном проекте нет подключения к настоящему смс шлюзу, поэтому код выводится в консоль сервера, посмотрите его там.</p>
+        <form action="" method="post" class="site_form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="button">Подтвердить</button>
+        </form>
+        <form action="{% url 'resend_code' %}" method="post" class="resend_form">
+            {% csrf_token %}
+            <button type="submit" class="link_button">Отправить код еще раз</button>
+        </form>
+    </section>
+{% endblock content %}
